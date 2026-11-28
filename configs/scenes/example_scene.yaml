@@ -1,0 +1,205 @@
+# Illustrative normalized geometry only. It is not calibrated to data/raw videos.
+scene_id: example_four_way_junction
+coordinate_system: normalized_image
+calibration:
+  status: placeholder
+  source_video_name: null
+  source_video_sha256: null
+  source_frame_index: null
+  reference_image: null
+  calibrated_by: null
+  calibrated_at_utc: null
+  notes:
+    - Illustrative geometry only; calibrate it against a real reference frame.
+geometry:
+  boundary_tolerance_px: 1.0
+trajectory:
+  history_length: 30
+  direction_window: 8
+  maximum_gap_frames: 30
+  minimum_displacement_px: 3.0
+  direction_cosine_threshold: 0.5
+
+approaches:
+  - id: north
+    polygon:
+      - [0.40, 0.00]
+      - [0.50, 0.00]
+      - [0.50, 0.40]
+      - [0.40, 0.40]
+    priority: 0
+    toward_junction_vector: [0.0, 1.0]
+    entry_zone: north_entry
+    exit_zones:
+      - south_exit
+      - east_exit
+      - west_exit
+  - id: east
+    polygon:
+      - [0.60, 0.40]
+      - [1.00, 0.40]
+      - [1.00, 0.50]
+      - [0.60, 0.50]
+    priority: 0
+    toward_junction_vector: [-1.0, 0.0]
+    entry_zone: east_entry
+    exit_zones:
+      - west_exit
+      - south_exit
+      - north_exit
+  - id: south
+    polygon:
+      - [0.50, 0.60]
+      - [0.60, 0.60]
+      - [0.60, 1.00]
+      - [0.50, 1.00]
+    priority: 0
+    toward_junction_vector: [0.0, -1.0]
+    entry_zone: south_entry
+    exit_zones:
+      - north_exit
+      - west_exit
+      - east_exit
+  - id: west
+    polygon:
+      - [0.00, 0.50]
+      - [0.40, 0.50]
+      - [0.40, 0.60]
+      - [0.00, 0.60]
+    priority: 0
+    toward_junction_vector: [1.0, 0.0]
+    entry_zone: west_entry
+    exit_zones:
+      - east_exit
+      - north_exit
+      - south_exit
+
+lanes:
+  - id: north_lane_1
+    approach_id: north
+    polygon:
+      - [0.44, 0.00]
+      - [0.50, 0.00]
+      - [0.50, 0.38]
+      - [0.44, 0.38]
+  - id: east_lane_1
+    approach_id: east
+    polygon:
+      - [0.62, 0.44]
+      - [1.00, 0.44]
+      - [1.00, 0.50]
+      - [0.62, 0.50]
+  - id: south_lane_1
+    approach_id: south
+    polygon:
+      - [0.50, 0.62]
+      - [0.56, 0.62]
+      - [0.56, 1.00]
+      - [0.50, 1.00]
+  - id: west_lane_1
+    approach_id: west
+    polygon:
+      - [0.00, 0.50]
+      - [0.38, 0.50]
+      - [0.38, 0.56]
+      - [0.00, 0.56]
+
+gates:
+  - id: north_stop_line
+    approach_id: north
+    lane_ids: [north_lane_1]
+    p1: [0.44, 0.38]
+    p2: [0.50, 0.38]
+    allowed_direction: toward_junction
+    proximity_buffer_px: 8.0
+  - id: east_stop_line
+    approach_id: east
+    lane_ids: [east_lane_1]
+    p1: [0.62, 0.44]
+    p2: [0.62, 0.50]
+    allowed_direction: toward_junction
+  - id: south_stop_line
+    approach_id: south
+    lane_ids: [south_lane_1]
+    p1: [0.50, 0.62]
+    p2: [0.56, 0.62]
+    allowed_direction: toward_junction
+  - id: west_stop_line
+    approach_id: west
+    lane_ids: [west_lane_1]
+    p1: [0.38, 0.50]
+    p2: [0.38, 0.56]
+    allowed_direction: toward_junction
+
+zones:
+  - id: junction_center
+    zone_type: junction
+    polygon:
+      - [0.40, 0.40]
+      - [0.60, 0.40]
+      - [0.60, 0.60]
+      - [0.40, 0.60]
+  - id: north_entry
+    zone_type: entry
+    approach_id: north
+    polygon:
+      - [0.40, 0.00]
+      - [0.50, 0.00]
+      - [0.50, 0.18]
+      - [0.40, 0.18]
+  - id: north_exit
+    zone_type: exit
+    approach_id: north
+    polygon:
+      - [0.50, 0.00]
+      - [0.60, 0.00]
+      - [0.60, 0.18]
+      - [0.50, 0.18]
+  - id: east_entry
+    zone_type: entry
+    approach_id: east
+    polygon:
+      - [0.82, 0.40]
+      - [1.00, 0.40]
+      - [1.00, 0.50]
+      - [0.82, 0.50]
+  - id: east_exit
+    zone_type: exit
+    approach_id: east
+    polygon:
+      - [0.82, 0.50]
+      - [1.00, 0.50]
+      - [1.00, 0.60]
+      - [0.82, 0.60]
+  - id: south_entry
+    zone_type: entry
+    approach_id: south
+    polygon:
+      - [0.50, 0.82]
+      - [0.60, 0.82]
+      - [0.60, 1.00]
+      - [0.50, 1.00]
+  - id: south_exit
+    zone_type: exit
+    approach_id: south
+    polygon:
+      - [0.40, 0.82]
+      - [0.50, 0.82]
+      - [0.50, 1.00]
+      - [0.40, 1.00]
+  - id: west_entry
+    zone_type: entry
+    approach_id: west
+    polygon:
+      - [0.00, 0.50]
+      - [0.18, 0.50]
+      - [0.18, 0.60]
+      - [0.00, 0.60]
+  - id: west_exit
+    zone_type: exit
+    approach_id: west
+    polygon:
+      - [0.00, 0.40]
+      - [0.18, 0.40]
+      - [0.18, 0.50]
+      - [0.00, 0.50]

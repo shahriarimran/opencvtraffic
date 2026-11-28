@@ -1,0 +1,33 @@
+engineering_config_id: example_engineering_pre_alpha
+
+methodology:
+  name: local_preliminary_method
+  version: draft-1
+
+junction:
+  signalized: true
+  lost_time_per_cycle_s: 12.0
+  existing_cycle_s: 90.0
+
+approaches:
+  north:
+    lane_count: 1
+    lane_width_m: 3.5
+    grade_percent: 0.0
+  east:
+    lane_count: 1
+    lane_width_m: 3.5
+    grade_percent: 0.0
+  south:
+    lane_count: 1
+    lane_width_m: 3.5
+    grade_percent: 0.0
+  west:
+    lane_count: 1
+    lane_width_m: 3.5
+    grade_percent: 0.0
+
+assumptions:
+  pedestrian_phase_included: true
+  parking_interference: false
+  local_calibration_available: false

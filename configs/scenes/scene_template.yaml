@@ -1,0 +1,88 @@
+# Manual-calibration template. Replace every polygon, vector, and ID after
+# inspecting a scene-preview image from the intended fixed camera.
+scene_id: replace_with_site_and_camera_id
+coordinate_system: normalized_image
+calibration:
+  status: placeholder
+  source_video_name: null
+  source_video_sha256: null
+  source_frame_index: null
+  reference_image: null
+  calibrated_by: null
+  calibrated_at_utc: null
+  notes:
+    - Replace illustrative geometry using an exported reference frame.
+
+geometry:
+  boundary_tolerance_px: 1.0
+
+trajectory:
+  history_length: 30
+  direction_window: 8
+  maximum_gap_frames: 30
+  minimum_displacement_px: 3.0
+  direction_cosine_threshold: 0.5
+
+approaches:
+  - id: approach_a
+    entry_zone: approach_a_entry
+    exit_zones: [approach_a_exit]
+    polygon:
+      - [0.10, 0.10]
+      - [0.40, 0.10]
+      - [0.40, 0.90]
+      - [0.10, 0.90]
+    priority: 0
+    # Vector points in the image-space direction of travel toward the junction.
+    toward_junction_vector: [0.0, 1.0]
+
+lanes:
+  - id: approach_a_lane_1
+    approach_id: approach_a
+    polygon:
+      - [0.20, 0.10]
+      - [0.30, 0.10]
+      - [0.30, 0.90]
+      - [0.20, 0.90]
+    priority: 0
+
+gates:
+  - id: approach_a_gate
+    approach_id: approach_a
+    lane_ids: [approach_a_lane_1]
+    p1: [0.20, 0.60]
+    p2: [0.30, 0.60]
+    allowed_direction: toward_junction
+    proximity_buffer_px: 8.0
+
+zones:
+  - id: junction_center
+    zone_type: junction
+    polygon:
+      - [0.40, 0.40]
+      - [0.60, 0.40]
+      - [0.60, 0.60]
+      - [0.40, 0.60]
+  - id: approach_a_entry
+    zone_type: entry
+    approach_id: approach_a
+    polygon:
+      - [0.10, 0.10]
+      - [0.40, 0.10]
+      - [0.40, 0.30]
+      - [0.10, 0.30]
+  - id: approach_a_exit
+    zone_type: exit
+    approach_id: approach_a
+    polygon:
+      - [0.10, 0.70]
+      - [0.40, 0.70]
+      - [0.40, 0.90]
+      - [0.10, 0.90]
+  - id: masking_example
+    zone_type: exclusion
+    polygon:
+      - [0.80, 0.80]
+      - [0.90, 0.80]
+      - [0.90, 0.90]
+      - [0.80, 0.90]

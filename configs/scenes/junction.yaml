@@ -1,0 +1,272 @@
+scene_id: junction_001
+coordinate_system: pixel
+
+reference_frame:
+  width_px: 640
+  height_px: 360
+
+calibration:
+  status: draft
+  source_video_name: junction.mp4
+  source_frame_index: 120
+  reference_image: junction_frame_120.png
+  notes:
+    - Geometry is being manually calibrated against frame 120.
+    - This is a first four-approach draft and must be refined with preview and reprocessing.
+
+geometry:
+  boundary_tolerance_px: 2.0
+
+events:
+  schema_version: 1
+  crossing:
+    side_hysteresis_px: 3.0
+    minimum_displacement_px: 5.0
+    maximum_transition_gap_frames: 10
+    stable_side_observations: 2
+    require_segment_intersection: true
+    require_within_segment_extent: true
+    segment_projection_tolerance: 0.02
+    require_proximity_observation: true
+  zones:
+    stable_zone_observations: 2
+    unassigned_gap_tolerance_frames: 3
+    emit_initial_zone_entry: true
+  movements:
+    require_origin_entry_zone: true
+    require_destination_exit_zone: true
+    require_junction_zone: true
+    maximum_movement_duration_s: 300
+    allow_multiple_complete_movements_per_track: false
+
+# ============================================================
+# APPROACHES
+# One inbound approach per arm
+# ============================================================
+
+approaches:
+  - id: north_approach
+    polygon:
+      - [255, 0]
+      - [320, 0]
+      - [320, 105]
+      - [255, 105]
+    priority: 10
+    toward_junction_vector: [0.0, 1.0]
+
+  - id: south_approach
+    polygon:
+      - [320, 255]
+      - [385, 255]
+      - [385, 359]
+      - [320, 359]
+    priority: 10
+    toward_junction_vector: [0.0, -1.0]
+
+  - id: east_approach
+    polygon:
+      - [385, 105]
+      - [639, 105]
+      - [639, 175]
+      - [385, 175]
+    priority: 10
+    toward_junction_vector: [-1.0, 0.0]
+
+  - id: west_approach
+    polygon:
+      - [0, 185]
+      - [255, 185]
+      - [255, 255]
+      - [0, 255]
+    priority: 10
+    toward_junction_vector: [1.0, 0.0]
+
+# ============================================================
+# LANES
+# Simplified: one inbound lane per approach for now
+# ============================================================
+
+lanes:
+  - id: north_inbound_1
+    approach_id: north_approach
+    polygon:
+      - [255, 0]
+      - [320, 0]
+      - [320, 105]
+      - [255, 105]
+    priority: 10
+
+  - id: south_inbound_1
+    approach_id: south_approach
+    polygon:
+      - [320, 255]
+      - [385, 255]
+      - [385, 359]
+      - [320, 359]
+    priority: 10
+
+  - id: east_inbound_1
+    approach_id: east_approach
+    polygon:
+      - [385, 105]
+      - [639, 105]
+      - [639, 175]
+      - [385, 175]
+    priority: 10
+
+  - id: west_inbound_1
+    approach_id: west_approach
+    polygon:
+      - [0, 185]
+      - [255, 185]
+      - [255, 255]
+      - [0, 255]
+    priority: 10
+
+# ============================================================
+# ZONES
+# Entry zones + junction center + exit zones
+# ============================================================
+
+zones:
+  - id: north_entry
+    zone_type: entry
+    approach_id: north_approach
+    polygon:
+      - [255, 0]
+      - [320, 0]
+      - [320, 55]
+      - [255, 55]
+    priority: 20
+
+  - id: south_entry
+    zone_type: entry
+    approach_id: south_approach
+    polygon:
+      - [320, 305]
+      - [385, 305]
+      - [385, 359]
+      - [320, 359]
+    priority: 20
+
+  - id: east_entry
+    zone_type: entry
+    approach_id: east_approach
+    polygon:
+      - [560, 105]
+      - [639, 105]
+      - [639, 175]
+      - [560, 175]
+    priority: 20
+
+  - id: west_entry
+    zone_type: entry
+    approach_id: west_approach
+    polygon:
+      - [0, 185]
+      - [80, 185]
+      - [80, 255]
+      - [0, 255]
+    priority: 20
+
+  - id: junction_center
+    zone_type: junction
+    polygon:
+      - [255, 105]
+      - [385, 105]
+      - [385, 255]
+      - [255, 255]
+    priority: 100
+
+  - id: north_exit
+    zone_type: exit
+    polygon:
+      - [320, 0]
+      - [385, 0]
+      - [385, 105]
+      - [320, 105]
+    priority: 20
+
+  - id: south_exit
+    zone_type: exit
+    polygon:
+      - [255, 255]
+      - [320, 255]
+      - [320, 359]
+      - [255, 359]
+    priority: 20
+
+  - id: east_exit
+    zone_type: exit
+    polygon:
+      - [385, 185]
+      - [639, 185]
+      - [639, 255]
+      - [385, 255]
+    priority: 20
+
+  - id: west_exit
+    zone_type: exit
+    polygon:
+      - [0, 105]
+      - [255, 105]
+      - [255, 175]
+      - [0, 175]
+    priority: 20
+
+# ============================================================
+# GATES
+# One stopline gate per inbound approach
+# ============================================================
+
+gates:
+  - id: north_stopline
+    approach_id: north_approach
+    lane_ids:
+      - north_inbound_1
+    p1: [255, 103]
+    p2: [320, 103]
+    proximity_buffer_px: 10.0
+    event_policy:
+      enabled: true
+
+  - id: south_stopline
+    approach_id: south_approach
+    lane_ids:
+      - south_inbound_1
+    p1: [320, 257]
+    p2: [385, 257]
+    proximity_buffer_px: 10.0
+    event_policy:
+      enabled: true
+
+  - id: east_stopline
+    approach_id: east_approach
+    lane_ids:
+      - east_inbound_1
+    p1: [387, 105]
+    p2: [387, 175]
+    proximity_buffer_px: 10.0
+    event_policy:
+      enabled: true
+
+  - id: west_stopline
+    approach_id: west_approach
+    lane_ids:
+      - west_inbound_1
+    p1: [253, 185]
+    p2: [253, 255]
+    proximity_buffer_px: 10.0
+    event_policy:
+      enabled: true
+
+trajectory:
+  history_length: 20
+  direction_window: 7
+  maximum_gap_frames: 10
+  minimum_displacement_px: 4.0
+  direction_cosine_threshold: 0.50
+
+# Intentionally empty while calibration remains draft. Real movement labels
+# require explicit user validation and are never inferred from compass names.
+movement_definitions: []

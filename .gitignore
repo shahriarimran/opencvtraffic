@@ -1,0 +1,60 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.pytest_tmp/
+apps/web/dist/
+apps/web/node_modules/
+apps/web/.tsbuild/
+apps/web/test-results/
+projects/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+test_tmp_*/
+
+# Coverage, build, and packaging output
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Virtual environments and local environment files
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Editors and operating-system metadata
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local traffic data and video files
+data/raw/*
+!data/raw/.gitkeep
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Generated run artifacts
+artifacts/*
+!artifacts/.gitkeep
+
+# Model weights and exported models
+*.pt
+*.pth
+*.onnx
+*.engine

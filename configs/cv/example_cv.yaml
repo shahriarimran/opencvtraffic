@@ -1,0 +1,22 @@
+cv_config_id: example_cv_pre_alpha
+
+detector:
+  type: yolo
+  model: yolo11n.pt
+  confidence_threshold: 0.40
+  iou_threshold: 0.50
+  device: cpu
+
+tracker:
+  type: bytetrack
+  track_high_threshold: 0.50
+  track_low_threshold: 0.10
+  match_threshold: 0.80
+  track_buffer_frames: 30
+
+classes:
+  source_mapping:
+    car: car
+    motorcycle: motorcycle
+    bus: bus
+    truck: truck

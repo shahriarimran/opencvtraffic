@@ -1,0 +1,147 @@
+schema_version: 1
+methodology:
+  id: seaa3842_pretimed
+  version: "1.0"
+  course: SEAA3842/SAB3843 Traffic Signal Control System
+  design_type: pre_timed_signal
+  design_status: preliminary
+design_period:
+  source_interval_duration_s: 900
+  selection_method: peak_complete_interval
+  selected_interval_start_s: null
+  allow_partial_interval: false
+  demand_rate_basis: equivalent_pcu_h
+junction:
+  junction_id: junction_001
+  junction_type: four_leg_signalized
+  driving_side: left
+  pedestrian_assessment_status: not_assessed
+  scene_references:
+    approach_ids:
+      - north_approach
+      - south_approach
+      - east_approach
+      - west_approach
+    lane_ids:
+      - north_inbound_1
+      - south_inbound_1
+      - east_inbound_1
+      - west_inbound_1
+    movement_definition_ids:
+      - north_to_south
+      - south_to_north
+      - east_to_west
+      - west_to_east
+lane_groups:
+  - id: north_through
+    approach_id: north_approach
+    scene_lane_ids: [north_inbound_1]
+    movement_allocations:
+      - movement_definition_id: north_to_south
+        fraction: 1.0
+    width_m: 3.50
+    gradient_percent: 0.0
+    lane_use: mixed
+    base_saturation_flow_source: course_width_table
+    width_table_policy: exact
+    manual_base_saturation_flow_pcu_h: null
+    right_turn_factor: 1.0
+    left_turn_factor: 1.0
+    gradient_factor: 1.0
+    turning_radius_factor: null
+    factor_source: configured_assumption
+    allow_multiple_phases: false
+  - id: south_through
+    approach_id: south_approach
+    scene_lane_ids: [south_inbound_1]
+    movement_allocations:
+      - movement_definition_id: south_to_north
+        fraction: 1.0
+    width_m: 3.50
+    gradient_percent: 0.0
+    lane_use: mixed
+    base_saturation_flow_source: course_width_table
+    width_table_policy: exact
+    manual_base_saturation_flow_pcu_h: null
+    right_turn_factor: 1.0
+    left_turn_factor: 1.0
+    gradient_factor: 1.0
+    turning_radius_factor: null
+    factor_source: configured_assumption
+    allow_multiple_phases: false
+  - id: east_through
+    approach_id: east_approach
+    scene_lane_ids: [east_inbound_1]
+    movement_allocations:
+      - movement_definition_id: east_to_west
+        fraction: 1.0
+    width_m: 3.50
+    gradient_percent: 0.0
+    lane_use: mixed
+    base_saturation_flow_source: course_width_table
+    width_table_policy: exact
+    manual_base_saturation_flow_pcu_h: null
+    right_turn_factor: 1.0
+    left_turn_factor: 1.0
+    gradient_factor: 1.0
+    turning_radius_factor: null
+    factor_source: configured_assumption
+    allow_multiple_phases: false
+  - id: west_through
+    approach_id: west_approach
+    scene_lane_ids: [west_inbound_1]
+    movement_allocations:
+      - movement_definition_id: west_to_east
+        fraction: 1.0
+    width_m: 3.50
+    gradient_percent: 0.0
+    lane_use: mixed
+    base_saturation_flow_source: course_width_table
+    width_table_policy: exact
+    manual_base_saturation_flow_pcu_h: null
+    right_turn_factor: 1.0
+    left_turn_factor: 1.0
+    gradient_factor: 1.0
+    turning_radius_factor: null
+    factor_source: configured_assumption
+    allow_multiple_phases: false
+phases:
+  - id: phase_1
+    order: 1
+    lane_group_ids: [north_through, south_through]
+    amber_s: 3.0
+    all_red_s: 2.0
+    startup_lost_time_s: 2.0
+    minimum_effective_green_s: 5.0
+    minimum_displayed_green_s: 4.0
+  - id: phase_2
+    order: 2
+    lane_group_ids: [east_through, west_through]
+    amber_s: 3.0
+    all_red_s: 2.0
+    startup_lost_time_s: 2.0
+    minimum_effective_green_s: 5.0
+    minimum_displayed_green_s: 4.0
+cycle_selection:
+  optimum_cycle_method: webster_course_formula
+  minimum_cycle_s: null
+  practical_cycle_s: 90.0
+  maximum_cycle_s: 120.0
+  selected_cycle_s: null
+  selection_policy: rounded_optimum_within_bounds
+  rounding_increment_s: 5.0
+  green_rounding_increment_s: 0.1
+reserve_capacity:
+  practical_maximum_cycle_s: 120.0
+  practical_capacity_factor: 0.90
+  minimum_acceptable_reserve_capacity_percent: 0.0
+movement_checks:
+  require_all_demand_assigned_to_lane_group: true
+  require_all_lane_groups_assigned_to_phase: true
+  require_turning_demand_provision: true
+  substantial_turning_demand_fraction: null
+  pedestrian_policy: warn_if_not_assessed
+scenario:
+  scenario_id: existing_layout
+  description: Existing manually configured layout and phase plan
+  demand_multiplier: 1.0

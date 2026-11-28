@@ -1,0 +1,251 @@
+# THEORETICAL PLACEHOLDER ONLY. Coordinates are illustrative and must be
+# replaced through manual calibration before real analysis.
+# Conflict points are intentionally absent: they are potential interactions
+# between inferred movement paths, not desired collision locations.
+# Vehicle trajectories determine movement later. Stage 5—not this file—creates
+# confirmed crossing events.
+scene_id: theoretical_four_leg_normalized
+coordinate_system: normalized_image
+
+calibration:
+  status: placeholder
+  source_video_name: null
+  source_video_sha256: null
+  source_frame_index: null
+  reference_image: null
+  calibrated_by: null
+  calibrated_at_utc: null
+  notes:
+    - Illustrative symmetric geometry; never treat this file as calibrated.
+
+geometry:
+  boundary_tolerance_px: 2.0
+
+trajectory:
+  history_length: 20
+  direction_window: 7
+  maximum_gap_frames: 10
+  minimum_displacement_px: 4.0
+  direction_cosine_threshold: 0.5
+
+events:
+  schema_version: 1
+  crossing:
+    side_hysteresis_px: 3.0
+    minimum_displacement_px: 5.0
+    maximum_transition_gap_frames: 10
+    stable_side_observations: 2
+    require_segment_intersection: true
+    require_within_segment_extent: true
+    segment_projection_tolerance: 0.02
+    require_proximity_observation: true
+  zones:
+    stable_zone_observations: 2
+    unassigned_gap_tolerance_frames: 3
+    emit_initial_zone_entry: true
+  movements:
+    require_origin_entry_zone: true
+    require_destination_exit_zone: true
+    require_junction_zone: true
+    maximum_movement_duration_s: 300
+    allow_multiple_complete_movements_per_track: false
+
+approaches:
+  - id: north_approach
+    polygon:
+      - [0.42, 0.00]
+      - [0.50, 0.00]
+      - [0.50, 0.42]
+      - [0.42, 0.42]
+    priority: 10
+    toward_junction_vector: [0.0, 1.0]
+  - id: south_approach
+    polygon:
+      - [0.50, 0.58]
+      - [0.58, 0.58]
+      - [0.58, 1.00]
+      - [0.50, 1.00]
+    priority: 10
+    toward_junction_vector: [0.0, -1.0]
+  - id: east_approach
+    polygon:
+      - [0.58, 0.42]
+      - [1.00, 0.42]
+      - [1.00, 0.50]
+      - [0.58, 0.50]
+    priority: 10
+    toward_junction_vector: [-1.0, 0.0]
+  - id: west_approach
+    polygon:
+      - [0.00, 0.50]
+      - [0.42, 0.50]
+      - [0.42, 0.58]
+      - [0.00, 0.58]
+    priority: 10
+    toward_junction_vector: [1.0, 0.0]
+
+lanes:
+  - id: north_inbound_1
+    approach_id: north_approach
+    polygon:
+      - [0.42, 0.00]
+      - [0.50, 0.00]
+      - [0.50, 0.42]
+      - [0.42, 0.42]
+    priority: 10
+  - id: south_inbound_1
+    approach_id: south_approach
+    polygon:
+      - [0.50, 0.58]
+      - [0.58, 0.58]
+      - [0.58, 1.00]
+      - [0.50, 1.00]
+    priority: 10
+  - id: east_inbound_1
+    approach_id: east_approach
+    polygon:
+      - [0.58, 0.42]
+      - [1.00, 0.42]
+      - [1.00, 0.50]
+      - [0.58, 0.50]
+    priority: 10
+  - id: west_inbound_1
+    approach_id: west_approach
+    polygon:
+      - [0.00, 0.50]
+      - [0.42, 0.50]
+      - [0.42, 0.58]
+      - [0.00, 0.58]
+    priority: 10
+
+zones:
+  - id: north_entry
+    zone_type: entry
+    approach_id: north_approach
+    polygon:
+      - [0.42, 0.00]
+      - [0.50, 0.00]
+      - [0.50, 0.20]
+      - [0.42, 0.20]
+    priority: 20
+  - id: south_entry
+    zone_type: entry
+    approach_id: south_approach
+    polygon:
+      - [0.50, 0.80]
+      - [0.58, 0.80]
+      - [0.58, 1.00]
+      - [0.50, 1.00]
+    priority: 20
+  - id: east_entry
+    zone_type: entry
+    approach_id: east_approach
+    polygon:
+      - [0.80, 0.42]
+      - [1.00, 0.42]
+      - [1.00, 0.50]
+      - [0.80, 0.50]
+    priority: 20
+  - id: west_entry
+    zone_type: entry
+    approach_id: west_approach
+    polygon:
+      - [0.00, 0.50]
+      - [0.20, 0.50]
+      - [0.20, 0.58]
+      - [0.00, 0.58]
+    priority: 20
+  - id: junction_center
+    zone_type: junction
+    polygon:
+      - [0.42, 0.42]
+      - [0.58, 0.42]
+      - [0.58, 0.58]
+      - [0.42, 0.58]
+    priority: 30
+  - id: north_exit
+    zone_type: exit
+    approach_id: north_approach
+    polygon:
+      - [0.50, 0.00]
+      - [0.58, 0.00]
+      - [0.58, 0.20]
+      - [0.50, 0.20]
+    priority: 20
+  - id: south_exit
+    zone_type: exit
+    approach_id: south_approach
+    polygon:
+      - [0.42, 0.80]
+      - [0.50, 0.80]
+      - [0.50, 1.00]
+      - [0.42, 1.00]
+    priority: 20
+  - id: east_exit
+    zone_type: exit
+    approach_id: east_approach
+    polygon:
+      - [0.80, 0.50]
+      - [1.00, 0.50]
+      - [1.00, 0.58]
+      - [0.80, 0.58]
+    priority: 20
+  - id: west_exit
+    zone_type: exit
+    approach_id: west_approach
+    polygon:
+      - [0.00, 0.42]
+      - [0.20, 0.42]
+      - [0.20, 0.50]
+      - [0.00, 0.50]
+    priority: 20
+
+gates:
+  - id: north_stopline
+    approach_id: north_approach
+    lane_ids: [north_inbound_1]
+    p1: [0.42, 0.40]
+    p2: [0.50, 0.40]
+    proximity_buffer_px: 10.0
+    event_policy: {enabled: true}
+  - id: south_stopline
+    approach_id: south_approach
+    lane_ids: [south_inbound_1]
+    p1: [0.50, 0.60]
+    p2: [0.58, 0.60]
+    proximity_buffer_px: 10.0
+    event_policy: {enabled: true}
+  - id: east_stopline
+    approach_id: east_approach
+    lane_ids: [east_inbound_1]
+    p1: [0.60, 0.42]
+    p2: [0.60, 0.50]
+    proximity_buffer_px: 10.0
+    event_policy: {enabled: true}
+  - id: west_stopline
+    approach_id: west_approach
+    lane_ids: [west_inbound_1]
+    p1: [0.40, 0.50]
+    p2: [0.40, 0.58]
+    proximity_buffer_px: 10.0
+    event_policy: {enabled: true}
+
+# Illustrative topology for this explicitly theoretical, symmetric template.
+# Confirm every mapping against local lane use before calibrated deployment.
+movement_definitions:
+  - {id: north_to_south, origin_entry_zone_id: north_entry, destination_exit_zone_id: south_exit, movement_type: through}
+  - {id: north_to_east, origin_entry_zone_id: north_entry, destination_exit_zone_id: east_exit, movement_type: left}
+  - {id: north_to_west, origin_entry_zone_id: north_entry, destination_exit_zone_id: west_exit, movement_type: right}
+  - {id: north_u_turn, origin_entry_zone_id: north_entry, destination_exit_zone_id: north_exit, movement_type: u_turn}
+  - {id: south_to_north, origin_entry_zone_id: south_entry, destination_exit_zone_id: north_exit, movement_type: through}
+  - {id: south_to_west, origin_entry_zone_id: south_entry, destination_exit_zone_id: west_exit, movement_type: left}
+  - {id: south_to_east, origin_entry_zone_id: south_entry, destination_exit_zone_id: east_exit, movement_type: right}
+  - {id: south_u_turn, origin_entry_zone_id: south_entry, destination_exit_zone_id: south_exit, movement_type: u_turn}
+  - {id: east_to_west, origin_entry_zone_id: east_entry, destination_exit_zone_id: west_exit, movement_type: through}
+  - {id: east_to_south, origin_entry_zone_id: east_entry, destination_exit_zone_id: south_exit, movement_type: left}
+  - {id: east_to_north, origin_entry_zone_id: east_entry, destination_exit_zone_id: north_exit, movement_type: right}
+  - {id: east_u_turn, origin_entry_zone_id: east_entry, destination_exit_zone_id: east_exit, movement_type: u_turn}
+  - {id: west_to_east, origin_entry_zone_id: west_entry, destination_exit_zone_id: east_exit, movement_type: through}
+  - {id: west_to_north, origin_entry_zone_id: west_entry, destination_exit_zone_id: north_exit, movement_type: left}
+  - {id: west_to_south, origin_entry_zone_id: west_entry, destination_exit_zone_id: south_exit, movement_type: right}
+  - {id: west_u_turn, origin_entry_zone_id: west_entry, destination_exit_zone_id: west_exit, movement_type: u_turn}

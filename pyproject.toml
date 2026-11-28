@@ -1,0 +1,90 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "traffic-junction-analysis"
+version = "0.2.0a2"
+description = "Local traffic-junction analysis, engineering assessment, API, and GUI."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Traffic Junction Analysis contributors" },
+]
+dependencies = [
+  "fastapi>=0.116,<1",
+  "openpyxl>=3.1,<4",
+  "opencv-python>=4.10,<5",
+  "pyarrow>=25,<26",
+  "pydantic>=2.8,<3",
+  "python-multipart>=0.0.20,<1",
+  "PyYAML>=6,<7",
+  "shapely>=2.1.2,<3",
+  "supervision>=0.29.1,<0.30",
+  "trackers==2.5.0.post0",
+  "ultralytics>=8.4,<9",
+  "uvicorn>=0.35,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.28,<1",
+  "mypy>=1.13,<2",
+  "pytest>=8,<10",
+  "pytest-cov>=6,<8",
+  "ruff>=0.8,<1",
+]
+
+[project.scripts]
+traffic-junction = "traffic_junction.cli.main:entrypoint"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra -p no:cacheprovider"
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+extend-exclude = [".pytest_cache", ".pytest_tmp"]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = [
+  "fastapi.Depends",
+  "fastapi.File",
+  "fastapi.Query",
+]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+ignore_missing_imports = true
+mypy_path = "typings"
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = [
+  "numpy",
+  "numpy.*",
+  "pyarrow",
+  "pyarrow.*",
+  "scipy",
+  "scipy.*",
+  "shapely",
+  "shapely.*",
+  "supervision",
+  "supervision.*",
+  "trackers",
+  "trackers.*",
+  "ultralytics",
+  "ultralytics.*",
+]
+follow_imports = "skip"

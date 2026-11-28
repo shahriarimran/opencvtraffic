@@ -1,0 +1,6584 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Traffic Junction Analysis API",
+    "description": "Local API for project management, immutable traffic analysis, preliminary SEAA3842 engineering assessment, and GUI v1.",
+    "version": "0.2.0a2"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/version": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Version",
+        "operationId": "version_api_v1_version_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects": {
+      "get": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "List Projects",
+        "operationId": "list_projects_api_v1_projects_get",
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Create Project",
+        "operationId": "create_project_api_v1_projects_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}": {
+      "get": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Get Project",
+        "operationId": "get_project_api_v1_projects__project_id__get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Update Project",
+        "operationId": "update_project_api_v1_projects__project_id__patch",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectMetadata"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Delete Project",
+        "operationId": "delete_project_api_v1_projects__project_id__delete",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/duplicate": {
+      "post": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Duplicate Project",
+        "operationId": "duplicate_project_api_v1_projects__project_id__duplicate_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/videos": {
+      "post": {
+        "tags": [
+          "sources"
+        ],
+        "summary": "Upload Video",
+        "operationId": "upload_video_api_v1_projects__project_id__videos_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_video_api_v1_projects__project_id__videos_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceRecord"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/spreadsheets": {
+      "post": {
+        "tags": [
+          "sources"
+        ],
+        "summary": "Upload Spreadsheet",
+        "operationId": "upload_spreadsheet_api_v1_projects__project_id__spreadsheets_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_spreadsheet_api_v1_projects__project_id__spreadsheets_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceRecord"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/csv": {
+      "post": {
+        "tags": [
+          "sources"
+        ],
+        "summary": "Upload Csv",
+        "operationId": "upload_csv_api_v1_projects__project_id__csv_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_csv_api_v1_projects__project_id__csv_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceRecord"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/sources": {
+      "get": {
+        "tags": [
+          "sources"
+        ],
+        "summary": "List Sources",
+        "operationId": "list_sources_api_v1_projects__project_id__sources_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SourceRecord"
+                  },
+                  "title": "Response List Sources Api V1 Projects  Project Id  Sources Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/sources/{source_id}/content": {
+      "get": {
+        "tags": [
+          "sources"
+        ],
+        "summary": "Source Content",
+        "operationId": "source_content_api_v1_projects__project_id__sources__source_id__content_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "source_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Source Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/scene/frame": {
+      "post": {
+        "tags": [
+          "scenes"
+        ],
+        "summary": "Extract Frame",
+        "operationId": "extract_frame_api_v1_projects__project_id__scene_frame_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FrameRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceRecord"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/scene/validate": {
+      "post": {
+        "tags": [
+          "scenes"
+        ],
+        "summary": "Validate Scene",
+        "operationId": "validate_scene_api_v1_projects__project_id__scene_validate_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "promote",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Promote"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SceneValidationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/scene/preview": {
+      "post": {
+        "tags": [
+          "scenes"
+        ],
+        "summary": "Preview Scene",
+        "operationId": "preview_scene_api_v1_projects__project_id__scene_preview_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenePreviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/scene": {
+      "get": {
+        "tags": [
+          "scenes"
+        ],
+        "summary": "Get Scene",
+        "operationId": "get_scene_api_v1_projects__project_id__scene_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SceneDocument"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "scenes"
+        ],
+        "summary": "Put Scene",
+        "operationId": "put_scene_api_v1_projects__project_id__scene_put",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SceneDocument"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SceneDocument"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/runs/analyze": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Analyze",
+        "operationId": "analyze_api_v1_projects__project_id__runs_analyze_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/runs/scene-reprocess": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Scene Reprocess",
+        "operationId": "scene_reprocess_api_v1_projects__project_id__runs_scene_reprocess_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/runs/event-reprocess": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Event Reprocess",
+        "operationId": "event_reprocess_api_v1_projects__project_id__runs_event_reprocess_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/runs/aggregate-reprocess": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Aggregate Reprocess",
+        "operationId": "aggregate_reprocess_api_v1_projects__project_id__runs_aggregate_reprocess_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/runs/engineering-reprocess": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Engineering Reprocess",
+        "operationId": "engineering_reprocess_api_v1_projects__project_id__runs_engineering_reprocess_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/runs": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "List Runs",
+        "operationId": "list_runs_api_v1_projects__project_id__runs_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RunSummary"
+                  },
+                  "title": "Response List Runs Api V1 Projects  Project Id  Runs Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/runs/{run_id}": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Get Run",
+        "operationId": "get_run_api_v1_projects__project_id__runs__run_id__get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunSummary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/runs/{run_id}/statistics": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Get Run Statistics",
+        "operationId": "get_run_statistics_api_v1_projects__project_id__runs__run_id__statistics_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response Get Run Statistics Api V1 Projects  Project Id  Runs  Run Id  Statistics Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{job_id}": {
+      "get": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Get Job",
+        "operationId": "get_job_api_v1_jobs__job_id__get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{job_id}/cancel": {
+      "post": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Cancel Job",
+        "operationId": "cancel_job_api_v1_jobs__job_id__cancel_post",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/scenarios/{scenario_id}/demand": {
+      "get": {
+        "tags": [
+          "demand"
+        ],
+        "summary": "Get Demand",
+        "operationId": "get_demand_api_v1_projects__project_id__scenarios__scenario_id__demand_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scenario Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemandDataset"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "demand"
+        ],
+        "summary": "Put Demand",
+        "operationId": "put_demand_api_v1_projects__project_id__scenarios__scenario_id__demand_put",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scenario Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DemandDataset"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemandDataset"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/scenarios/{scenario_id}/demand/import-stage6": {
+      "post": {
+        "tags": [
+          "demand"
+        ],
+        "summary": "Import Stage6",
+        "operationId": "import_stage6_api_v1_projects__project_id__scenarios__scenario_id__demand_import_stage6_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scenario Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Stage6ImportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemandDataset"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/scenarios/{scenario_id}/demand/import-csv": {
+      "post": {
+        "tags": [
+          "demand"
+        ],
+        "summary": "Import Csv",
+        "operationId": "import_csv_api_v1_projects__project_id__scenarios__scenario_id__demand_import_csv_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scenario Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportPreviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/scenarios/{scenario_id}/demand/import-excel": {
+      "post": {
+        "tags": [
+          "demand"
+        ],
+        "summary": "Import Excel",
+        "operationId": "import_excel_api_v1_projects__project_id__scenarios__scenario_id__demand_import_excel_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scenario Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportPreviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/scenarios/{scenario_id}/demand/validate": {
+      "post": {
+        "tags": [
+          "demand"
+        ],
+        "summary": "Validate Demand",
+        "operationId": "validate_demand_api_v1_projects__project_id__scenarios__scenario_id__demand_validate_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scenario Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemandValidationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/scenarios/{scenario_id}/engineering": {
+      "get": {
+        "tags": [
+          "engineering"
+        ],
+        "summary": "Get Engineering",
+        "operationId": "get_engineering_api_v1_projects__project_id__scenarios__scenario_id__engineering_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scenario Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Engineering Api V1 Projects  Project Id  Scenarios  Scenario Id  Engineering Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "engineering"
+        ],
+        "summary": "Put Engineering",
+        "operationId": "put_engineering_api_v1_projects__project_id__scenarios__scenario_id__engineering_put",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scenario Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EngineeringAssessmentConfiguration"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Put Engineering Api V1 Projects  Project Id  Scenarios  Scenario Id  Engineering Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/scenarios/{scenario_id}/assess": {
+      "post": {
+        "tags": [
+          "engineering"
+        ],
+        "summary": "Assess",
+        "operationId": "assess_api_v1_projects__project_id__scenarios__scenario_id__assess_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scenario Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssessmentResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/scenarios/{scenario_id}/assessment": {
+      "get": {
+        "tags": [
+          "engineering"
+        ],
+        "summary": "Get Assessment",
+        "operationId": "get_assessment_api_v1_projects__project_id__scenarios__scenario_id__assessment_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scenario Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssessmentResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/scenarios": {
+      "get": {
+        "tags": [
+          "scenarios"
+        ],
+        "summary": "List Scenarios",
+        "operationId": "list_scenarios_api_v1_projects__project_id__scenarios_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "scenarios"
+        ],
+        "summary": "Create Scenario",
+        "operationId": "create_scenario_api_v1_projects__project_id__scenarios_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScenarioCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioMetadata"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/scenarios/{scenario_id}/duplicate": {
+      "post": {
+        "tags": [
+          "scenarios"
+        ],
+        "summary": "Duplicate Scenario",
+        "operationId": "duplicate_scenario_api_v1_projects__project_id__scenarios__scenario_id__duplicate_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scenario Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScenarioDuplicateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioMetadata"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/scenarios/{scenario_id}": {
+      "delete": {
+        "tags": [
+          "scenarios"
+        ],
+        "summary": "Delete Scenario",
+        "operationId": "delete_scenario_api_v1_projects__project_id__scenarios__scenario_id__delete",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scenario Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/scenarios/compare": {
+      "post": {
+        "tags": [
+          "scenarios"
+        ],
+        "summary": "Compare Scenarios",
+        "operationId": "compare_scenarios_api_v1_projects__project_id__scenarios_compare_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScenarioCompareRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioComparisonResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/validation": {
+      "get": {
+        "tags": [
+          "validation"
+        ],
+        "summary": "Project Validation",
+        "operationId": "project_validation_api_v1_projects__project_id__validation_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/runs/{run_id}/validation": {
+      "get": {
+        "tags": [
+          "validation"
+        ],
+        "summary": "Run Validation",
+        "operationId": "run_validation_api_v1_projects__project_id__runs__run_id__validation_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/scenarios/{scenario_id}/reports": {
+      "post": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Generate Report",
+        "operationId": "generate_report_api_v1_projects__project_id__scenarios__scenario_id__reports_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scenario Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/exports": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "List Exports",
+        "operationId": "list_exports_api_v1_projects__project_id__exports_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Response List Exports Api V1 Projects  Project Id  Exports Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/exports/{export_id}/{filename}": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Download Export",
+        "operationId": "download_export_api_v1_projects__project_id__exports__export_id___filename__get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "export_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Export Id"
+            }
+          },
+          {
+            "name": "filename",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Filename"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AssessmentResponse": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Run Id"
+          },
+          "configuration_sha256": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Configuration Sha256"
+          },
+          "out_of_date": {
+            "type": "boolean",
+            "title": "Out Of Date"
+          },
+          "design_status": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Design Status"
+          },
+          "mathematical_validation_status": {
+            "type": "string",
+            "const": "pending_stage_8a",
+            "title": "Mathematical Validation Status"
+          },
+          "assessment": {
+            "$ref": "#/components/schemas/JunctionAssessment"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run_id",
+          "configuration_sha256",
+          "out_of_date",
+          "design_status",
+          "mathematical_validation_status",
+          "assessment"
+        ],
+        "title": "AssessmentResponse"
+      },
+      "AssessmentStatus": {
+        "type": "string",
+        "enum": [
+          "feasible",
+          "infeasible",
+          "preliminary",
+          "unavailable"
+        ],
+        "title": "AssessmentStatus"
+      },
+      "Body_upload_csv_api_v1_projects__project_id__csv_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_csv_api_v1_projects__project_id__csv_post"
+      },
+      "Body_upload_spreadsheet_api_v1_projects__project_id__spreadsheets_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_spreadsheet_api_v1_projects__project_id__spreadsheets_post"
+      },
+      "Body_upload_video_api_v1_projects__project_id__videos_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_video_api_v1_projects__project_id__videos_post"
+      },
+      "CycleAlternative": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Name"
+          },
+          "value_s": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value S"
+          },
+          "unrounded_value_s": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unrounded Value S"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/ProvenanceCategory"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AssessmentStatus"
+          },
+          "method_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Method Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "provenance",
+          "status",
+          "method_id"
+        ],
+        "title": "CycleAlternative"
+      },
+      "CycleSelection": {
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Id"
+          },
+          "optimum_cycle": {
+            "$ref": "#/components/schemas/CycleAlternative"
+          },
+          "minimum_cycle": {
+            "$ref": "#/components/schemas/CycleAlternative"
+          },
+          "practical_cycle": {
+            "$ref": "#/components/schemas/CycleAlternative"
+          },
+          "maximum_cycle": {
+            "$ref": "#/components/schemas/CycleAlternative"
+          },
+          "selected_cycle_s": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Selected Cycle S"
+          },
+          "selection_policy": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Selection Policy"
+          },
+          "selection_rationale": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Selection Rationale"
+          },
+          "user_override": {
+            "type": "boolean",
+            "title": "User Override"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/ProvenanceCategory",
+            "default": "selected"
+          },
+          "design_step": {
+            "type": "integer",
+            "title": "Design Step",
+            "default": 9
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "optimum_cycle",
+          "minimum_cycle",
+          "practical_cycle",
+          "maximum_cycle",
+          "selected_cycle_s",
+          "selection_policy",
+          "selection_rationale",
+          "user_override"
+        ],
+        "title": "CycleSelection"
+      },
+      "CycleSelectionConfiguration": {
+        "properties": {
+          "optimum_cycle_method": {
+            "type": "string",
+            "const": "webster_course_formula",
+            "title": "Optimum Cycle Method",
+            "default": "webster_course_formula"
+          },
+          "minimum_cycle_s": {
+            "anyOf": [
+              {
+                "type": "number",
+                "gt": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum Cycle S"
+          },
+          "practical_cycle_s": {
+            "anyOf": [
+              {
+                "type": "number",
+                "gt": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Practical Cycle S"
+          },
+          "maximum_cycle_s": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Maximum Cycle S",
+            "default": 120.0
+          },
+          "selected_cycle_s": {
+            "anyOf": [
+              {
+                "type": "number",
+                "gt": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Cycle S"
+          },
+          "selection_policy": {
+            "type": "string",
+            "enum": [
+              "explicitly_selected",
+              "rounded_optimum",
+              "rounded_optimum_within_bounds",
+              "practical_cycle",
+              "minimum_feasible_cycle"
+            ],
+            "title": "Selection Policy",
+            "default": "rounded_optimum_within_bounds"
+          },
+          "rounding_increment_s": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Rounding Increment S",
+            "default": 5.0
+          },
+          "green_rounding_increment_s": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Green Rounding Increment S",
+            "default": 0.1
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "CycleSelectionConfiguration"
+      },
+      "DemandDataset": {
+        "properties": {
+          "demand_schema_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Demand Schema Version",
+            "default": "1.0.0"
+          },
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Id"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Revision",
+            "default": 1
+          },
+          "updated_at_utc": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Updated At Utc"
+          },
+          "source_references": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Source References"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/DemandRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "updated_at_utc"
+        ],
+        "title": "DemandDataset"
+      },
+      "DemandRow": {
+        "properties": {
+          "row_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Row Id"
+          },
+          "approach": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Approach"
+          },
+          "lane_group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lane Group"
+          },
+          "movement": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Movement"
+          },
+          "origin": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Origin"
+          },
+          "destination": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Destination"
+          },
+          "vehicle_class": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Vehicle Class"
+          },
+          "vehicle_count": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Vehicle Count"
+          },
+          "interval_index": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Interval Index",
+            "default": 0
+          },
+          "interval_start_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Interval Start S",
+            "default": 0.0
+          },
+          "interval_duration_s": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Interval Duration S"
+          },
+          "vehicles_per_h": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vehicles Per H"
+          },
+          "pcu_factor": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Pcu Factor"
+          },
+          "pcu_per_h": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pcu Per H"
+          },
+          "source": {
+            "$ref": "#/components/schemas/DemandSource"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "correction_note": {
+            "type": "string",
+            "title": "Correction Note",
+            "default": ""
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/ProvenanceCategory"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "row_id",
+          "approach",
+          "movement",
+          "origin",
+          "destination",
+          "vehicle_class",
+          "vehicle_count",
+          "interval_duration_s",
+          "pcu_factor",
+          "source",
+          "provenance"
+        ],
+        "title": "DemandRow"
+      },
+      "DemandSource": {
+        "type": "string",
+        "enum": [
+          "manual",
+          "csv",
+          "excel",
+          "video_stage6",
+          "corrected_video"
+        ],
+        "title": "DemandSource"
+      },
+      "DemandValidationResponse": {
+        "properties": {
+          "valid": {
+            "type": "boolean",
+            "title": "Valid"
+          },
+          "row_count": {
+            "type": "integer",
+            "title": "Row Count"
+          },
+          "total_vehicle_count": {
+            "type": "number",
+            "title": "Total Vehicle Count"
+          },
+          "total_vehicles_per_h": {
+            "type": "number",
+            "title": "Total Vehicles Per H"
+          },
+          "total_pcu_per_h": {
+            "type": "number",
+            "title": "Total Pcu Per H"
+          },
+          "unresolved_movement_rows": {
+            "type": "integer",
+            "title": "Unresolved Movement Rows"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "valid",
+          "row_count",
+          "total_vehicle_count",
+          "total_vehicles_per_h",
+          "total_pcu_per_h",
+          "unresolved_movement_rows",
+          "warnings"
+        ],
+        "title": "DemandValidationResponse"
+      },
+      "DesignDemand": {
+        "properties": {
+          "source_run_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Source Run Id"
+          },
+          "interval_duration_s": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Interval Duration S"
+          },
+          "interval_index": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Interval Index"
+          },
+          "interval_start_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Interval Start S"
+          },
+          "interval_end_s": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Interval End S"
+          },
+          "selection_method": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Selection Method"
+          },
+          "movement_definition_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Movement Definition Id"
+          },
+          "movement_type": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Movement Type"
+          },
+          "vehicle_count": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Vehicle Count"
+          },
+          "demand_veh_h": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Demand Veh H"
+          },
+          "pcu_demand": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Pcu Demand"
+          },
+          "demand_rate_pcu_h": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Demand Rate Pcu H"
+          },
+          "source_artifact": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Source Artifact"
+          },
+          "source_grouping_keys": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Source Grouping Keys"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/ProvenanceCategory",
+            "default": "observed"
+          },
+          "design_step": {
+            "type": "integer",
+            "title": "Design Step",
+            "default": 1
+          },
+          "method_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Method Id",
+            "default": "stage6_selected_movement_demand_v1"
+          },
+          "engineering_schema_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Engineering Schema Version",
+            "default": "2.0.0"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_run_id",
+          "interval_duration_s",
+          "interval_index",
+          "interval_start_s",
+          "interval_end_s",
+          "selection_method",
+          "movement_definition_id",
+          "movement_type",
+          "vehicle_count",
+          "demand_veh_h",
+          "pcu_demand",
+          "demand_rate_pcu_h",
+          "source_artifact"
+        ],
+        "title": "DesignDemand"
+      },
+      "DesignPeriodConfiguration": {
+        "properties": {
+          "source_interval_duration_s": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Source Interval Duration S",
+            "default": 900
+          },
+          "selection_method": {
+            "type": "string",
+            "enum": [
+              "peak_complete_interval",
+              "explicitly_selected_interval",
+              "whole_observation_average"
+            ],
+            "title": "Selection Method",
+            "default": "peak_complete_interval"
+          },
+          "selected_interval_start_s": {
+            "anyOf": [
+              {
+                "type": "number",
+                "ge": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Interval Start S"
+          },
+          "allow_partial_interval": {
+            "type": "boolean",
+            "title": "Allow Partial Interval",
+            "default": false
+          },
+          "demand_rate_basis": {
+            "type": "string",
+            "const": "equivalent_pcu_h",
+            "title": "Demand Rate Basis",
+            "default": "equivalent_pcu_h"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "DesignPeriodConfiguration"
+      },
+      "DrivingSide": {
+        "type": "string",
+        "enum": [
+          "left",
+          "right"
+        ],
+        "title": "DrivingSide"
+      },
+      "EngineeringAssessmentConfiguration": {
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "maximum": 1.0,
+            "minimum": 1.0,
+            "title": "Schema Version",
+            "default": 1
+          },
+          "methodology": {
+            "$ref": "#/components/schemas/MethodologyConfiguration"
+          },
+          "design_period": {
+            "$ref": "#/components/schemas/DesignPeriodConfiguration"
+          },
+          "junction": {
+            "$ref": "#/components/schemas/JunctionConfiguration"
+          },
+          "lane_groups": {
+            "items": {
+              "$ref": "#/components/schemas/LaneGroupConfiguration"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Lane Groups"
+          },
+          "phases": {
+            "items": {
+              "$ref": "#/components/schemas/PhaseConfiguration"
+            },
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 2,
+            "title": "Phases"
+          },
+          "cycle_selection": {
+            "$ref": "#/components/schemas/CycleSelectionConfiguration"
+          },
+          "reserve_capacity": {
+            "$ref": "#/components/schemas/ReserveCapacityConfiguration"
+          },
+          "movement_checks": {
+            "$ref": "#/components/schemas/MovementCheckConfiguration"
+          },
+          "scenario": {
+            "$ref": "#/components/schemas/ScenarioConfiguration"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "junction",
+          "lane_groups",
+          "phases",
+          "scenario"
+        ],
+        "title": "EngineeringAssessmentConfiguration"
+      },
+      "EngineeringGeometry": {
+        "properties": {
+          "approach_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Approach Id"
+          },
+          "road_width_m": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Road Width M"
+          },
+          "lane_width_m": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lane Width M"
+          },
+          "inbound_lanes": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Inbound Lanes",
+            "default": 1
+          },
+          "outbound_lanes": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Outbound Lanes",
+            "default": 1
+          },
+          "gradient_percent": {
+            "type": "number",
+            "title": "Gradient Percent",
+            "default": 0.0
+          },
+          "turning_radius_m": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Turning Radius M"
+          },
+          "median": {
+            "type": "boolean",
+            "title": "Median",
+            "default": false
+          },
+          "channelized_island": {
+            "type": "boolean",
+            "title": "Channelized Island",
+            "default": false
+          },
+          "lane_use": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Lane Use"
+          },
+          "physical_segment_length_m": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Physical Segment Length M"
+          },
+          "configured_speed_km_h": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Configured Speed Km H"
+          },
+          "pedestrian_crossing": {
+            "type": "boolean",
+            "title": "Pedestrian Crossing",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "approach_id"
+        ],
+        "title": "EngineeringGeometry"
+      },
+      "EngineeringWarning": {
+        "properties": {
+          "warning_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Warning Id"
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Message"
+          },
+          "severity": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Severity",
+            "default": "warning"
+          },
+          "design_step": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "Design Step"
+          },
+          "related_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Related Id"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/ProvenanceCategory",
+            "default": "calculated"
+          },
+          "engineering_schema_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Engineering Schema Version",
+            "default": "2.0.0"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "warning_id",
+          "code",
+          "message",
+          "design_step"
+        ],
+        "title": "EngineeringWarning"
+      },
+      "FrameRequest": {
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Source Id"
+          },
+          "frame_index": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Frame Index",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_id"
+        ],
+        "title": "FrameRequest"
+      },
+      "GeometryElement": {
+        "properties": {
+          "element_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Element Id"
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Kind"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "default": ""
+          },
+          "coordinate_system": {
+            "type": "string",
+            "title": "Coordinate System"
+          },
+          "coordinates": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Coordinates"
+          },
+          "properties": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Properties"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "element_id",
+          "kind",
+          "coordinate_system",
+          "coordinates"
+        ],
+        "title": "GeometryElement"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "api_version": {
+            "type": "string",
+            "const": "v1",
+            "title": "Api Version",
+            "default": "v1"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "HealthResponse"
+      },
+      "ImportPreviewResponse": {
+        "properties": {
+          "adapter_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Adapter Id"
+          },
+          "source_sha256": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Source Sha256"
+          },
+          "sheet_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sheet Name"
+          },
+          "source_range": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Source Range"
+          },
+          "detected_headers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Detected Headers"
+          },
+          "mapping": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Mapping"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/DemandRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "formula_cells": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Formula Cells"
+          },
+          "committed": {
+            "type": "boolean",
+            "title": "Committed",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "adapter_id",
+          "source_sha256",
+          "sheet_name",
+          "source_range",
+          "detected_headers",
+          "mapping",
+          "rows",
+          "warnings"
+        ],
+        "title": "ImportPreviewResponse"
+      },
+      "ImportRequest": {
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Source Id"
+          },
+          "commit": {
+            "type": "boolean",
+            "title": "Commit",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_id"
+        ],
+        "title": "ImportRequest"
+      },
+      "JobResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Job Id"
+          },
+          "operation": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Operation"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status"
+          },
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Id"
+          },
+          "created_at_utc": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Created At Utc"
+          },
+          "updated_at_utc": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Updated At Utc"
+          },
+          "progress": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Progress"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "job_id",
+          "operation",
+          "status",
+          "project_id",
+          "created_at_utc",
+          "updated_at_utc",
+          "progress",
+          "message"
+        ],
+        "title": "JobResponse"
+      },
+      "JunctionAssessment": {
+        "properties": {
+          "methodology_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Methodology Id"
+          },
+          "methodology_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Methodology Version"
+          },
+          "design_status": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Design Status",
+            "default": "preliminary_not_certified"
+          },
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Id"
+          },
+          "source_run_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Source Run Id"
+          },
+          "demand": {
+            "$ref": "#/components/schemas/JunctionDemand"
+          },
+          "lane_group_demand": {
+            "items": {
+              "$ref": "#/components/schemas/LaneGroupDemand"
+            },
+            "type": "array",
+            "title": "Lane Group Demand"
+          },
+          "saturation_flows": {
+            "items": {
+              "$ref": "#/components/schemas/SaturationFlowResult"
+            },
+            "type": "array",
+            "title": "Saturation Flows"
+          },
+          "flow_ratios": {
+            "items": {
+              "$ref": "#/components/schemas/LaneGroupFlowRatio"
+            },
+            "type": "array",
+            "title": "Flow Ratios"
+          },
+          "phase_critical_ratios": {
+            "items": {
+              "$ref": "#/components/schemas/PhaseCriticalRatio"
+            },
+            "type": "array",
+            "title": "Phase Critical Ratios"
+          },
+          "sum_critical_flow_ratios": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Sum Critical Flow Ratios"
+          },
+          "lost_time": {
+            "$ref": "#/components/schemas/LostTimeResult"
+          },
+          "reserve_capacity": {
+            "$ref": "#/components/schemas/ReserveCapacityResult"
+          },
+          "cycle_selection": {
+            "$ref": "#/components/schemas/CycleSelection"
+          },
+          "available_effective_green_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Available Effective Green S"
+          },
+          "phase_greens": {
+            "items": {
+              "$ref": "#/components/schemas/PhaseGreenResult"
+            },
+            "type": "array",
+            "title": "Phase Greens"
+          },
+          "phase_timings": {
+            "items": {
+              "$ref": "#/components/schemas/PhaseTimingResult"
+            },
+            "type": "array",
+            "title": "Phase Timings"
+          },
+          "capacities": {
+            "items": {
+              "$ref": "#/components/schemas/LaneGroupCapacityResult"
+            },
+            "type": "array",
+            "title": "Capacities"
+          },
+          "controlling_lane_group_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Controlling Lane Group Id"
+          },
+          "maximum_degree_of_saturation": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Maximum Degree Of Saturation"
+          },
+          "timing_plan": {
+            "$ref": "#/components/schemas/TimingPlan"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/EngineeringWarning"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AssessmentStatus"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "methodology_id",
+          "methodology_version",
+          "scenario_id",
+          "source_run_id",
+          "demand",
+          "lane_group_demand",
+          "saturation_flows",
+          "flow_ratios",
+          "phase_critical_ratios",
+          "sum_critical_flow_ratios",
+          "lost_time",
+          "reserve_capacity",
+          "cycle_selection",
+          "available_effective_green_s",
+          "phase_greens",
+          "phase_timings",
+          "capacities",
+          "controlling_lane_group_id",
+          "maximum_degree_of_saturation",
+          "timing_plan",
+          "warnings",
+          "assumptions",
+          "status"
+        ],
+        "title": "JunctionAssessment"
+      },
+      "JunctionConfiguration": {
+        "properties": {
+          "junction_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Junction Id"
+          },
+          "junction_type": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Junction Type"
+          },
+          "driving_side": {
+            "type": "string",
+            "enum": [
+              "left",
+              "right"
+            ],
+            "title": "Driving Side"
+          },
+          "pedestrian_assessment_status": {
+            "type": "string",
+            "enum": [
+              "assessed",
+              "not_assessed",
+              "unavailable",
+              "manually_entered"
+            ],
+            "title": "Pedestrian Assessment Status"
+          },
+          "scene_references": {
+            "$ref": "#/components/schemas/SceneReferenceConfiguration"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "junction_id",
+          "junction_type",
+          "driving_side",
+          "pedestrian_assessment_status",
+          "scene_references"
+        ],
+        "title": "JunctionConfiguration"
+      },
+      "JunctionDemand": {
+        "properties": {
+          "source_run_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Source Run Id"
+          },
+          "interval_duration_s": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Interval Duration S"
+          },
+          "interval_index": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Interval Index"
+          },
+          "interval_start_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Interval Start S"
+          },
+          "interval_end_s": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Interval End S"
+          },
+          "selection_method": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Selection Method"
+          },
+          "selection_rationale": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Selection Rationale"
+          },
+          "movements": {
+            "items": {
+              "$ref": "#/components/schemas/DesignDemand"
+            },
+            "type": "array",
+            "title": "Movements"
+          },
+          "total_demand_veh_h": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Total Demand Veh H"
+          },
+          "total_demand_pcu_h": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Total Demand Pcu H"
+          },
+          "unresolved_demand_pcu_h": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Unresolved Demand Pcu H",
+            "default": 0.0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_run_id",
+          "interval_duration_s",
+          "interval_index",
+          "interval_start_s",
+          "interval_end_s",
+          "selection_method",
+          "selection_rationale",
+          "movements",
+          "total_demand_veh_h",
+          "total_demand_pcu_h"
+        ],
+        "title": "JunctionDemand"
+      },
+      "LaneGroupCapacityResult": {
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Id"
+          },
+          "lane_group_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Lane Group Id"
+          },
+          "phase_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Phase Id"
+          },
+          "demand_pcu_h": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Demand Pcu H"
+          },
+          "corrected_saturation_flow_pcu_h": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Corrected Saturation Flow Pcu H"
+          },
+          "effective_green_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Effective Green S"
+          },
+          "selected_cycle_s": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Selected Cycle S"
+          },
+          "capacity_pcu_h": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Capacity Pcu H"
+          },
+          "degree_of_saturation": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Degree Of Saturation"
+          },
+          "volume_capacity_ratio": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Volume Capacity Ratio"
+          },
+          "controlling": {
+            "type": "boolean",
+            "title": "Controlling",
+            "default": false
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Status"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/ProvenanceCategory",
+            "default": "calculated"
+          },
+          "design_step": {
+            "type": "integer",
+            "title": "Design Step",
+            "default": 10
+          },
+          "method_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Method Id",
+            "default": "capacity_si_times_g_over_c_v1"
+          },
+          "engineering_schema_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Engineering Schema Version",
+            "default": "2.0.0"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "lane_group_id",
+          "phase_id",
+          "demand_pcu_h",
+          "corrected_saturation_flow_pcu_h",
+          "effective_green_s",
+          "selected_cycle_s",
+          "capacity_pcu_h",
+          "degree_of_saturation",
+          "volume_capacity_ratio",
+          "status"
+        ],
+        "title": "LaneGroupCapacityResult"
+      },
+      "LaneGroupConfiguration": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Id"
+          },
+          "approach_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Approach Id"
+          },
+          "scene_lane_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Scene Lane Ids"
+          },
+          "movement_allocations": {
+            "items": {
+              "$ref": "#/components/schemas/MovementAllocationConfiguration"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Movement Allocations"
+          },
+          "width_m": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Width M"
+          },
+          "gradient_percent": {
+            "type": "number",
+            "title": "Gradient Percent"
+          },
+          "lane_use": {
+            "type": "string",
+            "enum": [
+              "mixed",
+              "through_only",
+              "exclusive_left",
+              "exclusive_right",
+              "exclusive_u_turn"
+            ],
+            "title": "Lane Use"
+          },
+          "base_saturation_flow_source": {
+            "type": "string",
+            "enum": [
+              "course_width_table",
+              "course_width_equation",
+              "manually_entered"
+            ],
+            "title": "Base Saturation Flow Source"
+          },
+          "width_table_policy": {
+            "type": "string",
+            "enum": [
+              "exact",
+              "linear_interpolation"
+            ],
+            "title": "Width Table Policy",
+            "default": "exact"
+          },
+          "manual_base_saturation_flow_pcu_h": {
+            "anyOf": [
+              {
+                "type": "number",
+                "gt": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manual Base Saturation Flow Pcu H"
+          },
+          "right_turn_factor": {
+            "anyOf": [
+              {
+                "type": "number",
+                "gt": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Right Turn Factor",
+            "default": 1.0
+          },
+          "left_turn_factor": {
+            "anyOf": [
+              {
+                "type": "number",
+                "gt": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Left Turn Factor",
+            "default": 1.0
+          },
+          "gradient_factor": {
+            "anyOf": [
+              {
+                "type": "number",
+                "gt": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gradient Factor",
+            "default": 1.0
+          },
+          "turning_radius_factor": {
+            "anyOf": [
+              {
+                "type": "number",
+                "gt": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Turning Radius Factor"
+          },
+          "factor_source": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Factor Source",
+            "default": "configured_assumption"
+          },
+          "allow_multiple_phases": {
+            "type": "boolean",
+            "title": "Allow Multiple Phases",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "approach_id",
+          "scene_lane_ids",
+          "movement_allocations",
+          "width_m",
+          "gradient_percent",
+          "lane_use",
+          "base_saturation_flow_source"
+        ],
+        "title": "LaneGroupConfiguration"
+      },
+      "LaneGroupDemand": {
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Id"
+          },
+          "lane_group_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Lane Group Id"
+          },
+          "approach_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Approach Id"
+          },
+          "movement_definition_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Movement Definition Ids"
+          },
+          "demand_pcu_h": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Demand Pcu H"
+          },
+          "demand_veh_h": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Demand Veh H"
+          },
+          "left_turn_fraction": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Left Turn Fraction"
+          },
+          "through_fraction": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Through Fraction"
+          },
+          "right_turn_fraction": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Right Turn Fraction"
+          },
+          "u_turn_fraction": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "U Turn Fraction"
+          },
+          "demand_source": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Demand Source"
+          },
+          "unresolved_demand_pcu_h": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Unresolved Demand Pcu H",
+            "default": 0
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/ProvenanceCategory",
+            "default": "calculated"
+          },
+          "design_step": {
+            "type": "integer",
+            "title": "Design Step",
+            "default": 1
+          },
+          "method_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Method Id",
+            "default": "explicit_movement_allocation_v1"
+          },
+          "engineering_schema_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Engineering Schema Version",
+            "default": "2.0.0"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "lane_group_id",
+          "approach_id",
+          "movement_definition_ids",
+          "demand_pcu_h",
+          "demand_veh_h",
+          "left_turn_fraction",
+          "through_fraction",
+          "right_turn_fraction",
+          "u_turn_fraction",
+          "demand_source"
+        ],
+        "title": "LaneGroupDemand"
+      },
+      "LaneGroupFlowRatio": {
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Id"
+          },
+          "lane_group_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Lane Group Id"
+          },
+          "demand_pcu_h": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Demand Pcu H"
+          },
+          "corrected_saturation_flow_pcu_h": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Corrected Saturation Flow Pcu H"
+          },
+          "flow_ratio": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Flow Ratio"
+          },
+          "zero_demand": {
+            "type": "boolean",
+            "title": "Zero Demand"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/ProvenanceCategory",
+            "default": "calculated"
+          },
+          "design_step": {
+            "type": "integer",
+            "title": "Design Step",
+            "default": 6
+          },
+          "method_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Method Id",
+            "default": "yi_equals_qi_over_si_v1"
+          },
+          "engineering_schema_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Engineering Schema Version",
+            "default": "2.0.0"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "lane_group_id",
+          "demand_pcu_h",
+          "corrected_saturation_flow_pcu_h",
+          "flow_ratio",
+          "zero_demand"
+        ],
+        "title": "LaneGroupFlowRatio"
+      },
+      "LostTimeResult": {
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Id"
+          },
+          "phases": {
+            "items": {
+              "$ref": "#/components/schemas/PhaseLostTime"
+            },
+            "type": "array",
+            "title": "Phases"
+          },
+          "total_lost_time_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Total Lost Time S"
+          },
+          "method_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Method Id",
+            "default": "sum_intergreen_minus_amber_plus_startup_v1"
+          },
+          "equation": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Equation",
+            "default": "L=sum(I-a)+sum(l)=sum(R)+sum(l)"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/ProvenanceCategory",
+            "default": "calculated"
+          },
+          "design_step": {
+            "type": "integer",
+            "title": "Design Step",
+            "default": 6
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "phases",
+          "total_lost_time_s"
+        ],
+        "title": "LostTimeResult"
+      },
+      "MethodologyConfiguration": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "const": "seaa3842_pretimed",
+            "title": "Id",
+            "default": "seaa3842_pretimed"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Version",
+            "default": "1.0"
+          },
+          "course": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Course",
+            "default": "SEAA3842/SAB3843 Traffic Signal Control System"
+          },
+          "design_type": {
+            "type": "string",
+            "const": "pre_timed_signal",
+            "title": "Design Type",
+            "default": "pre_timed_signal"
+          },
+          "design_status": {
+            "type": "string",
+            "const": "preliminary",
+            "title": "Design Status",
+            "default": "preliminary"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "MethodologyConfiguration"
+      },
+      "MovementAllocationConfiguration": {
+        "properties": {
+          "movement_definition_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Movement Definition Id"
+          },
+          "fraction": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Fraction",
+            "default": 1.0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "movement_definition_id"
+        ],
+        "title": "MovementAllocationConfiguration"
+      },
+      "MovementCheckConfiguration": {
+        "properties": {
+          "require_all_demand_assigned_to_lane_group": {
+            "type": "boolean",
+            "title": "Require All Demand Assigned To Lane Group",
+            "default": true
+          },
+          "require_all_lane_groups_assigned_to_phase": {
+            "type": "boolean",
+            "title": "Require All Lane Groups Assigned To Phase",
+            "default": true
+          },
+          "require_turning_demand_provision": {
+            "type": "boolean",
+            "title": "Require Turning Demand Provision",
+            "default": true
+          },
+          "substantial_turning_demand_fraction": {
+            "anyOf": [
+              {
+                "type": "number",
+                "gt": 0,
+                "le": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Substantial Turning Demand Fraction"
+          },
+          "pedestrian_policy": {
+            "type": "string",
+            "enum": [
+              "warn_if_not_assessed",
+              "error_if_not_assessed"
+            ],
+            "title": "Pedestrian Policy",
+            "default": "warn_if_not_assessed"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "MovementCheckConfiguration"
+      },
+      "PhaseConfiguration": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Id"
+          },
+          "order": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Order"
+          },
+          "lane_group_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Lane Group Ids"
+          },
+          "amber_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Amber S"
+          },
+          "all_red_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "All Red S"
+          },
+          "startup_lost_time_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Startup Lost Time S"
+          },
+          "minimum_effective_green_s": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Minimum Effective Green S"
+          },
+          "minimum_displayed_green_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Minimum Displayed Green S",
+            "default": 0.0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "order",
+          "lane_group_ids",
+          "amber_s",
+          "all_red_s",
+          "startup_lost_time_s",
+          "minimum_effective_green_s"
+        ],
+        "title": "PhaseConfiguration"
+      },
+      "PhaseCriticalRatio": {
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Id"
+          },
+          "phase_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Phase Id"
+          },
+          "phase_order": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Phase Order"
+          },
+          "critical_lane_group_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Critical Lane Group Id"
+          },
+          "critical_flow_ratio": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Critical Flow Ratio"
+          },
+          "selection_method": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Selection Method",
+            "default": "maximum_competing_lane_group_yi"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/ProvenanceCategory",
+            "default": "calculated"
+          },
+          "design_step": {
+            "type": "integer",
+            "title": "Design Step",
+            "default": 6
+          },
+          "engineering_schema_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Engineering Schema Version",
+            "default": "2.0.0"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "phase_id",
+          "phase_order",
+          "critical_lane_group_id",
+          "critical_flow_ratio"
+        ],
+        "title": "PhaseCriticalRatio"
+      },
+      "PhaseGreenResult": {
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Id"
+          },
+          "phase_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Phase Id"
+          },
+          "phase_order": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Phase Order"
+          },
+          "critical_lane_group_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Critical Lane Group Id"
+          },
+          "critical_flow_ratio": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Critical Flow Ratio"
+          },
+          "proportional_effective_green_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Proportional Effective Green S"
+          },
+          "minimum_effective_green_s": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Minimum Effective Green S"
+          },
+          "selected_effective_green_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Selected Effective Green S"
+          },
+          "rounded_effective_green_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Rounded Effective Green S"
+          },
+          "rounding_adjustment_s": {
+            "type": "number",
+            "title": "Rounding Adjustment S"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/ProvenanceCategory",
+            "default": "calculated"
+          },
+          "design_step": {
+            "type": "integer",
+            "title": "Design Step",
+            "default": 10
+          },
+          "engineering_schema_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Engineering Schema Version",
+            "default": "2.0.0"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "phase_id",
+          "phase_order",
+          "critical_lane_group_id",
+          "critical_flow_ratio",
+          "proportional_effective_green_s",
+          "minimum_effective_green_s",
+          "selected_effective_green_s",
+          "rounded_effective_green_s",
+          "rounding_adjustment_s"
+        ],
+        "title": "PhaseGreenResult"
+      },
+      "PhaseLostTime": {
+        "properties": {
+          "phase_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Phase Id"
+          },
+          "amber_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Amber S"
+          },
+          "all_red_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "All Red S"
+          },
+          "intergreen_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Intergreen S"
+          },
+          "startup_lost_time_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Startup Lost Time S"
+          },
+          "phase_lost_time_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Phase Lost Time S"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "phase_id",
+          "amber_s",
+          "all_red_s",
+          "intergreen_s",
+          "startup_lost_time_s",
+          "phase_lost_time_s"
+        ],
+        "title": "PhaseLostTime"
+      },
+      "PhaseTimingResult": {
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Id"
+          },
+          "phase_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Phase Id"
+          },
+          "phase_order": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Phase Order"
+          },
+          "effective_green_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Effective Green S"
+          },
+          "actual_phase_allocation_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Actual Phase Allocation S"
+          },
+          "displayed_green_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Displayed Green S"
+          },
+          "amber_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Amber S"
+          },
+          "all_red_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "All Red S"
+          },
+          "intergreen_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Intergreen S"
+          },
+          "startup_lost_time_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Startup Lost Time S"
+          },
+          "effective_red_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Effective Red S"
+          },
+          "minimum_displayed_green_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Minimum Displayed Green S",
+            "default": 0.0
+          },
+          "displayed_green_deficit_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Displayed Green Deficit S",
+            "default": 0.0
+          },
+          "meets_minimum_displayed_green": {
+            "type": "boolean",
+            "title": "Meets Minimum Displayed Green",
+            "default": true
+          },
+          "conversion_policy": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Conversion Policy"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/ProvenanceCategory",
+            "default": "calculated"
+          },
+          "design_step": {
+            "type": "integer",
+            "title": "Design Step",
+            "default": 11
+          },
+          "engineering_schema_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Engineering Schema Version",
+            "default": "2.0.0"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "phase_id",
+          "phase_order",
+          "effective_green_s",
+          "actual_phase_allocation_s",
+          "displayed_green_s",
+          "amber_s",
+          "all_red_s",
+          "intergreen_s",
+          "startup_lost_time_s",
+          "effective_red_s",
+          "conversion_policy"
+        ],
+        "title": "PhaseTimingResult"
+      },
+      "ProjectCreate": {
+        "properties": {
+          "project_name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Project Name"
+          },
+          "junction_name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Junction Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "default": ""
+          },
+          "location_text": {
+            "type": "string",
+            "title": "Location Text",
+            "default": ""
+          },
+          "analyst": {
+            "type": "string",
+            "title": "Analyst",
+            "default": ""
+          },
+          "driving_side": {
+            "$ref": "#/components/schemas/DrivingSide"
+          },
+          "roadway_context": {
+            "$ref": "#/components/schemas/RoadwayContext"
+          },
+          "methodology": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Methodology",
+            "default": "seaa3842_pretimed"
+          },
+          "source_type": {
+            "$ref": "#/components/schemas/SourceType",
+            "default": "manual"
+          },
+          "junction_type": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Junction Type",
+            "default": "four_leg_signalized"
+          },
+          "initial_scenario_name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Initial Scenario Name",
+            "default": "Base scenario"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "project_name",
+          "junction_name",
+          "driving_side",
+          "roadway_context"
+        ],
+        "title": "ProjectCreate"
+      },
+      "ProjectDetail": {
+        "properties": {
+          "project": {
+            "$ref": "#/components/schemas/ProjectMetadata"
+          },
+          "scenarios": {
+            "items": {
+              "$ref": "#/components/schemas/ScenarioMetadata"
+            },
+            "type": "array",
+            "title": "Scenarios"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceRecord"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "project",
+          "scenarios",
+          "sources"
+        ],
+        "title": "ProjectDetail"
+      },
+      "ProjectMetadata": {
+        "properties": {
+          "project_schema_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Project Schema Version",
+            "default": "1.0.0"
+          },
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Project Id"
+          },
+          "project_name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Project Name"
+          },
+          "junction_name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Junction Name"
+          },
+          "junction_type": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Junction Type"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "default": ""
+          },
+          "location_text": {
+            "type": "string",
+            "title": "Location Text",
+            "default": ""
+          },
+          "analyst": {
+            "type": "string",
+            "title": "Analyst",
+            "default": ""
+          },
+          "created_at_utc": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Created At Utc"
+          },
+          "updated_at_utc": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Updated At Utc"
+          },
+          "driving_side": {
+            "$ref": "#/components/schemas/DrivingSide"
+          },
+          "roadway_context": {
+            "$ref": "#/components/schemas/RoadwayContext"
+          },
+          "methodology": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Methodology"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ProjectStatus",
+            "default": "draft"
+          },
+          "active_scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Active Scenario Id"
+          },
+          "source_type": {
+            "$ref": "#/components/schemas/SourceType"
+          },
+          "software_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Software Version",
+            "default": "0.2.0a2"
+          },
+          "latest_run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Run Id"
+          },
+          "latest_stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Stage"
+          },
+          "latest_warning_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Latest Warning Count",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "project_id",
+          "project_name",
+          "junction_name",
+          "junction_type",
+          "created_at_utc",
+          "updated_at_utc",
+          "driving_side",
+          "roadway_context",
+          "methodology",
+          "active_scenario_id",
+          "source_type"
+        ],
+        "title": "ProjectMetadata"
+      },
+      "ProjectPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectMetadata"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "offset",
+          "limit"
+        ],
+        "title": "ProjectPage"
+      },
+      "ProjectStatus": {
+        "type": "string",
+        "enum": [
+          "draft",
+          "configured",
+          "calibrated",
+          "validated",
+          "preliminary_assessment",
+          "archived"
+        ],
+        "title": "ProjectStatus"
+      },
+      "ProjectUpdate": {
+        "properties": {
+          "project_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Name"
+          },
+          "junction_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Junction Name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "location_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Text"
+          },
+          "analyst": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analyst"
+          },
+          "driving_side": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DrivingSide"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "roadway_context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RoadwayContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProjectStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "active_scenario_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Scenario Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ProjectUpdate"
+      },
+      "ProvenanceCategory": {
+        "type": "string",
+        "enum": [
+          "observed",
+          "manually_entered",
+          "assumed",
+          "configured",
+          "calculated",
+          "selected",
+          "recommended",
+          "unavailable"
+        ],
+        "title": "ProvenanceCategory"
+      },
+      "ReportRequest": {
+        "properties": {
+          "formats": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "html",
+                "json",
+                "yaml",
+                "csv",
+                "xlsx",
+                "png"
+              ]
+            },
+            "type": "array",
+            "title": "Formats",
+            "default": [
+              "html",
+              "json",
+              "csv",
+              "png"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ReportRequest"
+      },
+      "ReportResponse": {
+        "properties": {
+          "export_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Export Id"
+          },
+          "files": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Files"
+          },
+          "design_status": {
+            "type": "string",
+            "const": "preliminary_not_certified",
+            "title": "Design Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "export_id",
+          "files",
+          "design_status"
+        ],
+        "title": "ReportResponse"
+      },
+      "ReserveCapacityConfiguration": {
+        "properties": {
+          "practical_maximum_cycle_s": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Practical Maximum Cycle S",
+            "default": 120.0
+          },
+          "practical_capacity_factor": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Practical Capacity Factor",
+            "default": 0.9
+          },
+          "minimum_acceptable_reserve_capacity_percent": {
+            "type": "number",
+            "title": "Minimum Acceptable Reserve Capacity Percent",
+            "default": 0.0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ReserveCapacityConfiguration"
+      },
+      "ReserveCapacityResult": {
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Id"
+          },
+          "sum_critical_flow_ratios": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Sum Critical Flow Ratios"
+          },
+          "total_lost_time_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Total Lost Time S"
+          },
+          "practical_maximum_cycle_s": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Practical Maximum Cycle S"
+          },
+          "maximum_practical_flow_ratio": {
+            "type": "number",
+            "title": "Maximum Practical Flow Ratio"
+          },
+          "practical_flow_ratio": {
+            "type": "number",
+            "title": "Practical Flow Ratio"
+          },
+          "reserve_capacity_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reserve Capacity Percent"
+          },
+          "minimum_acceptable_reserve_capacity_percent": {
+            "type": "number",
+            "title": "Minimum Acceptable Reserve Capacity Percent"
+          },
+          "meets_criterion": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meets Criterion"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AssessmentStatus"
+          },
+          "method_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Method Id",
+            "default": "seaa3842_practical_reserve_capacity_v1"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/ProvenanceCategory",
+            "default": "calculated"
+          },
+          "design_step": {
+            "type": "integer",
+            "title": "Design Step",
+            "default": 7
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "sum_critical_flow_ratios",
+          "total_lost_time_s",
+          "practical_maximum_cycle_s",
+          "maximum_practical_flow_ratio",
+          "practical_flow_ratio",
+          "reserve_capacity_percent",
+          "minimum_acceptable_reserve_capacity_percent",
+          "meets_criterion",
+          "status"
+        ],
+        "title": "ReserveCapacityResult"
+      },
+      "RoadwayContext": {
+        "type": "string",
+        "enum": [
+          "urban",
+          "rural"
+        ],
+        "title": "RoadwayContext"
+      },
+      "RunRequest": {
+        "properties": {
+          "source_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Id"
+          },
+          "scene_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scene Id"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          },
+          "max_frames": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Frames"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "RunRequest"
+      },
+      "RunSummary": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Run Id"
+          },
+          "stage": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Stage"
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Status"
+          },
+          "created_at_utc": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At Utc"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run_id",
+          "stage",
+          "status",
+          "created_at_utc",
+          "warnings"
+        ],
+        "title": "RunSummary"
+      },
+      "SaturationFlowResult": {
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Id"
+          },
+          "lane_group_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Lane Group Id"
+          },
+          "width_m": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Width M"
+          },
+          "base_method": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Base Method"
+          },
+          "base_method_detail": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Base Method Detail"
+          },
+          "base_saturation_flow_pcu_h": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Base Saturation Flow Pcu H"
+          },
+          "right_turn_factor": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Right Turn Factor"
+          },
+          "left_turn_factor": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Left Turn Factor"
+          },
+          "turning_radius_factor": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Turning Radius Factor"
+          },
+          "gradient_factor": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Gradient Factor"
+          },
+          "corrected_saturation_flow_pcu_h": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Corrected Saturation Flow Pcu H"
+          },
+          "factor_source": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Factor Source"
+          },
+          "lane_use": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Lane Use"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/ProvenanceCategory",
+            "default": "calculated"
+          },
+          "assumption_status": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Assumption Status",
+            "default": "configured_factors"
+          },
+          "design_step": {
+            "type": "integer",
+            "title": "Design Step",
+            "default": 5
+          },
+          "method_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Method Id",
+            "default": "seaa3842_course_width_method_v1"
+          },
+          "engineering_schema_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Engineering Schema Version",
+            "default": "2.0.0"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "lane_group_id",
+          "width_m",
+          "base_method",
+          "base_method_detail",
+          "base_saturation_flow_pcu_h",
+          "gradient_factor",
+          "corrected_saturation_flow_pcu_h",
+          "factor_source",
+          "lane_use"
+        ],
+        "title": "SaturationFlowResult"
+      },
+      "ScenarioCompareRequest": {
+        "properties": {
+          "scenario_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "minItems": 2,
+            "title": "Scenario Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_ids"
+        ],
+        "title": "ScenarioCompareRequest"
+      },
+      "ScenarioComparisonResponse": {
+        "properties": {
+          "baseline_scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Baseline Scenario Id"
+          },
+          "scenarios": {
+            "items": {
+              "$ref": "#/components/schemas/ScenarioMetric"
+            },
+            "type": "array",
+            "title": "Scenarios"
+          },
+          "differences_from_baseline": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Differences From Baseline"
+          },
+          "decision": {
+            "type": "null",
+            "title": "Decision"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "baseline_scenario_id",
+          "scenarios",
+          "differences_from_baseline"
+        ],
+        "title": "ScenarioComparisonResponse"
+      },
+      "ScenarioConfiguration": {
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Id"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Description"
+          },
+          "demand_multiplier": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Demand Multiplier",
+            "default": 1.0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "description"
+        ],
+        "title": "ScenarioConfiguration"
+      },
+      "ScenarioCreateRequest": {
+        "properties": {
+          "scenario_name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_name"
+        ],
+        "title": "ScenarioCreateRequest"
+      },
+      "ScenarioDuplicateRequest": {
+        "properties": {
+          "scenario_name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Name"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_name"
+        ],
+        "title": "ScenarioDuplicateRequest"
+      },
+      "ScenarioListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ScenarioMetadata"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "ScenarioListResponse"
+      },
+      "ScenarioMetadata": {
+        "properties": {
+          "scenario_schema_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Schema Version",
+            "default": "1.0.0"
+          },
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Id"
+          },
+          "scenario_name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "default": ""
+          },
+          "created_at_utc": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Created At Utc"
+          },
+          "updated_at_utc": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Updated At Utc"
+          },
+          "parent_scenario_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Scenario Id"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Revision",
+            "default": 1
+          },
+          "status": {
+            "$ref": "#/components/schemas/ProjectStatus",
+            "default": "draft"
+          },
+          "assessment_run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assessment Run Id"
+          },
+          "assessment_configuration_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assessment Configuration Sha256"
+          },
+          "assessment_out_of_date": {
+            "type": "boolean",
+            "title": "Assessment Out Of Date",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "scenario_name",
+          "created_at_utc",
+          "updated_at_utc"
+        ],
+        "title": "ScenarioMetadata"
+      },
+      "ScenarioMetric": {
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Id"
+          },
+          "scenario_name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Name"
+          },
+          "vehicle_demand": {
+            "type": "number",
+            "title": "Vehicle Demand"
+          },
+          "pcu_demand": {
+            "type": "number",
+            "title": "Pcu Demand"
+          },
+          "sum_critical_flow_ratios": {
+            "type": "number",
+            "title": "Sum Critical Flow Ratios"
+          },
+          "total_lost_time_s": {
+            "type": "number",
+            "title": "Total Lost Time S"
+          },
+          "reserve_capacity_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reserve Capacity Percent"
+          },
+          "optimum_cycle_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Optimum Cycle S"
+          },
+          "selected_cycle_s": {
+            "type": "number",
+            "title": "Selected Cycle S"
+          },
+          "maximum_degree_of_saturation": {
+            "type": "number",
+            "title": "Maximum Degree Of Saturation"
+          },
+          "controlling_lane_group_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Controlling Lane Group Id"
+          },
+          "warning_count": {
+            "type": "integer",
+            "title": "Warning Count"
+          },
+          "unresolved_demand_pcu_h": {
+            "type": "number",
+            "title": "Unresolved Demand Pcu H"
+          },
+          "pedestrian_assessment_status": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Pedestrian Assessment Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "scenario_name",
+          "vehicle_demand",
+          "pcu_demand",
+          "sum_critical_flow_ratios",
+          "total_lost_time_s",
+          "reserve_capacity_percent",
+          "optimum_cycle_s",
+          "selected_cycle_s",
+          "maximum_degree_of_saturation",
+          "controlling_lane_group_id",
+          "warning_count",
+          "unresolved_demand_pcu_h",
+          "pedestrian_assessment_status"
+        ],
+        "title": "ScenarioMetric"
+      },
+      "SceneDocument": {
+        "properties": {
+          "scene_document_schema_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scene Document Schema Version",
+            "default": "1.0.0"
+          },
+          "scene_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scene Id"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Revision",
+            "default": 1
+          },
+          "status": {
+            "$ref": "#/components/schemas/ProjectStatus",
+            "default": "draft"
+          },
+          "reference_frame_source_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Frame Source Id"
+          },
+          "reference_frame_filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Frame Filename"
+          },
+          "camera_geometry": {
+            "items": {
+              "$ref": "#/components/schemas/GeometryElement"
+            },
+            "type": "array",
+            "title": "Camera Geometry"
+          },
+          "engineering_geometry": {
+            "items": {
+              "$ref": "#/components/schemas/EngineeringGeometry"
+            },
+            "type": "array",
+            "title": "Engineering Geometry"
+          },
+          "validation_warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Validation Warnings"
+          },
+          "updated_at_utc": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Updated At Utc"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scene_id",
+          "updated_at_utc"
+        ],
+        "title": "SceneDocument"
+      },
+      "ScenePreviewResponse": {
+        "properties": {
+          "reference_frame_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Frame Url"
+          },
+          "camera_element_count": {
+            "type": "integer",
+            "title": "Camera Element Count"
+          },
+          "engineering_approach_count": {
+            "type": "integer",
+            "title": "Engineering Approach Count"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reference_frame_url",
+          "camera_element_count",
+          "engineering_approach_count",
+          "note"
+        ],
+        "title": "ScenePreviewResponse"
+      },
+      "SceneReferenceConfiguration": {
+        "properties": {
+          "approach_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Approach Ids"
+          },
+          "lane_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Lane Ids"
+          },
+          "movement_definition_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Movement Definition Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "approach_ids",
+          "lane_ids",
+          "movement_definition_ids"
+        ],
+        "title": "SceneReferenceConfiguration"
+      },
+      "SceneValidationResponse": {
+        "properties": {
+          "schema_valid": {
+            "type": "boolean",
+            "title": "Schema Valid"
+          },
+          "video_compatible": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Video Compatible"
+          },
+          "analysis_ready": {
+            "type": "boolean",
+            "title": "Analysis Ready"
+          },
+          "errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Errors"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "schema_valid",
+          "video_compatible",
+          "analysis_ready",
+          "errors",
+          "warnings"
+        ],
+        "title": "SceneValidationResponse"
+      },
+      "SourceRecord": {
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Source Id"
+          },
+          "source_type": {
+            "$ref": "#/components/schemas/SourceType"
+          },
+          "original_filename": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Original Filename"
+          },
+          "stored_filename": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Stored Filename"
+          },
+          "media_type": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Media Type"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Size Bytes"
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Sha256"
+          },
+          "created_at_utc": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Created At Utc"
+          },
+          "metadata": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Metadata"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_id",
+          "source_type",
+          "original_filename",
+          "stored_filename",
+          "media_type",
+          "size_bytes",
+          "sha256",
+          "created_at_utc"
+        ],
+        "title": "SourceRecord"
+      },
+      "SourceType": {
+        "type": "string",
+        "enum": [
+          "manual",
+          "video",
+          "csv",
+          "excel",
+          "existing_artifacts",
+          "mixed"
+        ],
+        "title": "SourceType"
+      },
+      "Stage6ImportRequest": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Run Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run_id"
+        ],
+        "title": "Stage6ImportRequest"
+      },
+      "TimingInterval": {
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Id"
+          },
+          "phase_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Phase Id"
+          },
+          "sequence_index": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Sequence Index"
+          },
+          "signal_state": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Signal State"
+          },
+          "start_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Start S"
+          },
+          "end_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "End S"
+          },
+          "duration_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Duration S"
+          },
+          "cycle_s": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Cycle S"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "phase_id",
+          "sequence_index",
+          "signal_state",
+          "start_s",
+          "end_s",
+          "duration_s",
+          "cycle_s"
+        ],
+        "title": "TimingInterval"
+      },
+      "TimingPlan": {
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Id"
+          },
+          "methodology_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Methodology Id"
+          },
+          "cycle_s": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Cycle S"
+          },
+          "phase_timings": {
+            "items": {
+              "$ref": "#/components/schemas/PhaseTimingResult"
+            },
+            "type": "array",
+            "title": "Phase Timings"
+          },
+          "intervals": {
+            "items": {
+              "$ref": "#/components/schemas/TimingInterval"
+            },
+            "type": "array",
+            "title": "Intervals"
+          },
+          "validation_status": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Validation Status"
+          },
+          "validation_tolerance_s": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Validation Tolerance S"
+          },
+          "effective_green_sum_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Effective Green Sum S"
+          },
+          "expected_effective_green_sum_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Expected Effective Green Sum S"
+          },
+          "effective_green_reconciled": {
+            "type": "boolean",
+            "title": "Effective Green Reconciled"
+          },
+          "controller_cycle_sum_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Controller Cycle Sum S"
+          },
+          "controller_cycle_reconciled": {
+            "type": "boolean",
+            "title": "Controller Cycle Reconciled"
+          },
+          "minimum_displayed_greens_met": {
+            "type": "boolean",
+            "title": "Minimum Displayed Greens Met"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/ProvenanceCategory",
+            "default": "calculated"
+          },
+          "design_step": {
+            "type": "integer",
+            "title": "Design Step",
+            "default": 12
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "methodology_id",
+          "cycle_s",
+          "phase_timings",
+          "intervals",
+          "validation_status",
+          "validation_tolerance_s",
+          "effective_green_sum_s",
+          "expected_effective_green_sum_s",
+          "effective_green_reconciled",
+          "controller_cycle_sum_s",
+          "controller_cycle_reconciled",
+          "minimum_displayed_greens_met"
+        ],
+        "title": "TimingPlan"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "ValidationResponse": {
+        "properties": {
+          "scene_status": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scene Status"
+          },
+          "demand_status": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Demand Status"
+          },
+          "engineering_status": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Engineering Status"
+          },
+          "mathematical_validation_status": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Mathematical Validation Status"
+          },
+          "manual_validation_status": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Manual Validation Status"
+          },
+          "warning_count": {
+            "type": "integer",
+            "title": "Warning Count"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scene_status",
+          "demand_status",
+          "engineering_status",
+          "mathematical_validation_status",
+          "manual_validation_status",
+          "warning_count",
+          "warnings"
+        ],
+        "title": "ValidationResponse"
+      },
+      "VersionResponse": {
+        "properties": {
+          "software_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Software Version"
+          },
+          "api_version": {
+            "type": "string",
+            "const": "v1",
+            "title": "Api Version",
+            "default": "v1"
+          },
+          "engineering_schema_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Engineering Schema Version"
+          },
+          "frontend_build_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Frontend Build Version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "software_version",
+          "engineering_schema_version",
+          "frontend_build_version"
+        ],
+        "title": "VersionResponse"
+      }
+    }
+  }
+}

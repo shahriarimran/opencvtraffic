@@ -1,0 +1,60 @@
+schema_version: 1
+
+intervals:
+  durations_s: [300, 900, 3600]
+  alignment: run_start
+  include_partial_final_interval: true
+  include_empty_intervals: false
+  calculate_equivalent_hourly_flow: true
+  extrapolate_partial_intervals: false
+
+crossing_counts:
+  dimensions:
+    - gate
+    - approach
+    - lane
+    - vehicle_class
+    - crossing_direction
+
+movement_counts:
+  include_unknown: true
+  include_unconfigured: true
+  include_prohibited_in_diagnostics_only: true
+
+headway:
+  enabled: true
+  group_by:
+    - gate_id
+    - crossing_direction
+    - lane_id
+  minimum_headway_s: 0.1
+  maximum_headway_s: 300.0
+  reset_on_large_gap: true
+
+travel_time:
+  enabled: true
+  include_only_complete_movements: true
+  minimum_travel_time_s: 0.1
+  maximum_travel_time_s: 1800.0
+
+pcu:
+  enabled: true
+  methodology_id: project_urban_pcu_v1
+  roadway_context: urban
+  factors:
+    car: 1.0
+    motorcycle: 0.75
+    bus: 3.0
+    truck: 2.5
+    other_vehicle: null
+  unknown_class_policy: exclude
+  truck_sensitivity_factor: 3.0
+  calculate_pcu_phf: false
+
+statistics:
+  enabled: true
+  minimum_sample_size: 1
+  calculate_variance: true
+  calculate_standard_deviation: true
+  calculate_quartiles: true
+  calculate_coefficient_of_variation: true
